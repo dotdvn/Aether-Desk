@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aether Search - A premium, dark-mode search experience">
+    <title>Aether Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="main-container">
+        <h1 class="logo">Aether</h1>
+        
+        <div class="search-wrapper">
+            <div class="search-bar">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" class="search-input" placeholder="Search the web..." id="searchInput" autocomplete="off" autofocus>
+                <div class="actions">
+                    <span class="material-icons action-icon mic-icon" title="Search by voice">mic</span>
+                    <span class="material-icons action-icon lens-icon" title="Search by image">image_search</span>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn primary-btn" id="searchBtn">Aether Search</button>
+                <button class="btn secondary-btn" id="luckyBtn">I'm Feeling Lucky</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
