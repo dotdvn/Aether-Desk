@@ -24,9 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchNasaBackground = async () => {
         const nasaBg = document.getElementById('nasa-background');
-        // High-quality space fallback image
         const fallbackUrl = 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2048&auto=format&fit=crop';
-        
+
         const setBackground = (url) => {
             const img = new Image();
             img.onload = () => {
