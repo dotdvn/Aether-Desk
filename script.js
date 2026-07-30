@@ -23,23 +23,40 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateDateTime, 1000);
 
     const fetchNasaBackground = async () => {
+        const nasaBg = document.getElementById('nasa-background');
+        // High-quality space fallback image
+        const fallbackUrl = 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2048&auto=format&fit=crop';
+        
+        const setBackground = (url) => {
+            const img = new Image();
+            img.onload = () => {
+                nasaBg.style.backgroundImage = `url('${url}')`;
+                nasaBg.classList.add('loaded');
+            };
+            img.onerror = () => {
+                nasaBg.style.backgroundImage = `url('${fallbackUrl}')`;
+                nasaBg.classList.add('loaded');
+            };
+            img.src = url;
+        };
+
         try {
             const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=jmxUlCjGfzPgT0gJSenV0CozrFfdZOWKc9G59SUn');
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
             const data = await response.json();
 
             if (data.media_type === 'image') {
-                const nasaBg = document.getElementById('nasa-background');
-                const imageUrl = data.hdurl || data.url;
-
-                const img = new Image();
-                img.onload = () => {
-                    nasaBg.style.backgroundImage = `url('${imageUrl}')`;
-                    nasaBg.classList.add('loaded');
-                };
-                img.src = imageUrl;
+                let imageUrl = data.hdurl || data.url;
+                if (imageUrl.startsWith('http://')) {
+                    imageUrl = imageUrl.replace('http://', 'https://');
+                }
+                setBackground(imageUrl);
+            } else {
+                setBackground(fallbackUrl);
             }
         } catch (error) {
             console.error('Error fetching NASA image:', error);
+            setBackground(fallbackUrl);
         }
     };
 
