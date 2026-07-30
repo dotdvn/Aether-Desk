@@ -16,17 +16,38 @@ document.addEventListener('DOMContentLoaded', () => {
         const day = now.getDate();
         const month = now.getMonth() + 1;
         const year = now.getFullYear();
-        dateElement.textContent = `${weekdayName}, ${day}.${month}.${year}`;
+        dateElement.textContent = `${weekdayName}, ${day}/${month}/${year}`;
     };
 
     updateDateTime();
     setInterval(updateDateTime, 1000);
 
+    const fetchNasaBackground = async () => {
+        try {
+            const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
+            const data = await response.json();
+
+            if (data.media_type === 'image') {
+                const nasaBg = document.getElementById('nasa-background');
+                const imageUrl = data.hdurl || data.url;
+
+                const img = new Image();
+                img.onload = () => {
+                    nasaBg.style.backgroundImage = `url('${imageUrl}')`;
+                    nasaBg.classList.add('loaded');
+                };
+                img.src = imageUrl;
+            }
+        } catch (error) {
+            console.error('Error fetching NASA image:', error);
+        }
+    };
+
+    fetchNasaBackground();
+
     const searchInput = document.getElementById('searchInput');
     const searchBtn = document.getElementById('searchBtn');
     const luckyBtn = document.getElementById('luckyBtn');
-    const micIcon = document.querySelector('.mic-icon');
-    const lensIcon = document.querySelector('.lens-icon');
 
     const performSearch = (query) => {
         if (!query) query = searchInput.value.trim();
@@ -62,18 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 window.location.href = 'https://doodles.google/';
             }
-        });
-    }
-
-    if (micIcon) {
-        micIcon.addEventListener('click', () => {
-            alert('Voice search feature would activate here.');
-        });
-    }
-
-    if (lensIcon) {
-        lensIcon.addEventListener('click', () => {
-            alert('Image search feature would activate here.');
         });
     }
 });

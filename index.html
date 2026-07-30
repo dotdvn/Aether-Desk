@@ -9,12 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
+    <div id="nasa-background" class="nasa-bg"></div>
+    <div class="nasa-overlay"></div>
+
     <div class="ambient-background">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
@@ -32,18 +35,37 @@
         <div class="search-wrapper">
             <div class="search-bar">
                 <span class="material-icons search-icon">search</span>
-                <input type="text" class="search-input" placeholder="Search the web..." id="searchInput"
-                    autocomplete="off" autofocus>
-                <div class="actions">
-                    <span class="material-icons action-icon mic-icon" title="Search by voice">mic</span>
-                    <span class="material-icons action-icon lens-icon" title="Search by image">image_search</span>
-                </div>
+                <input type="text" class="search-input" placeholder="Search the web..." id="searchInput" autocomplete="off" autofocus>
             </div>
 
             <div class="buttons">
                 <button class="btn primary-btn" id="searchBtn">Aether Search</button>
                 <button class="btn secondary-btn" id="luckyBtn">I'm Feeling Lucky</button>
             </div>
+        </div>
+
+        <div class="quick-links">
+            <a href="#" class="quick-link" title="Stardance">
+                <i class="fa-solid fa-star"></i>
+            </a>
+            <a href="https://slack.com" class="quick-link" title="Slack">
+                <i class="fa-brands fa-slack"></i>
+            </a>
+            <a href="https://github.com" class="quick-link" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="quick-link" title="Hackatime Dashboard">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+            <a href="https://mail.google.com" class="quick-link" title="Gmail">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://youtube.com" class="quick-link" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://spotify.com" class="quick-link" title="Spotify">
+                <i class="fa-brands fa-spotify"></i>
+            </a>
         </div>
     </main>
 
