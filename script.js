@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fetchNasaBackground = async () => {
         try {
-            const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
+            const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=jmxUlCjGfzPgT0gJSenV0CozrFfdZOWKc9G59SUn');
             const data = await response.json();
 
             if (data.media_type === 'image') {
@@ -45,15 +45,113 @@ document.addEventListener('DOMContentLoaded', () => {
 
     fetchNasaBackground();
 
+    const fetchSpaceNews = async () => {
+        const newsList = document.getElementById('newsList');
+        try {
+            const response = await fetch('https://api.spaceflightnewsapi.net/v4/articles/?limit=3');
+            const data = await response.json();
+
+            if (data.results && data.results.length > 0) {
+                newsList.innerHTML = '';
+                data.results.forEach(article => {
+                    const dateObj = new Date(article.published_at);
+                    const date = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                    const time = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                    const newsItem = document.createElement('a');
+                    newsItem.href = article.url;
+                    newsItem.target = '_blank';
+                    newsItem.rel = 'noopener noreferrer';
+                    newsItem.className = 'news-item';
+
+                    newsItem.innerHTML = `
+                        <div class="news-title">${article.title}</div>
+                        <div class="news-meta">
+                            <span class="news-source">${article.news_site}</span>
+                            <span class="news-date">${date} • ${time}</span>
+                        </div>
+                    `;
+                    newsList.appendChild(newsItem);
+                });
+            } else {
+                newsList.innerHTML = '<div class="news-error">No news available.</div>';
+            }
+        } catch (error) {
+            console.error('Error fetching space news:', error);
+            newsList.innerHTML = '<div class="news-error">Failed to connect to the news feed.</div>';
+        }
+    };
+
+    fetchSpaceNews();
+
     const searchInput = document.getElementById('searchInput');
     const searchBtn = document.getElementById('searchBtn');
     const luckyBtn = document.getElementById('luckyBtn');
+    const engineDropdown = document.getElementById('engineDropdown');
+    const engineCurrent = document.getElementById('engineCurrent');
+    const engineOptions = document.querySelectorAll('.engine-option');
+
+    let currentEngine = localStorage.getItem('searchEngine') || 'google';
+
+    const engineData = {
+        'google': {
+            html: '<img src="google-color-icon.svg" alt="Google" style="width: 22px; height: 22px; object-fit: contain;">',
+            alt: 'Google'
+        },
+        'duckduckgo': {
+            html: '<img src="duckduckgo-icon.svg" alt="DuckDuckGo" style="width: 22px; height: 22px; object-fit: contain;">',
+            alt: 'DuckDuckGo'
+        },
+        'brave': {
+            html: '<img src="brave-browser-icon.svg" alt="Brave" style="width: 22px; height: 22px; object-fit: contain;">',
+            alt: 'Brave'
+        }
+    };
+
+    const updateEngineUI = (engine) => {
+        engineCurrent.innerHTML = engineData[engine].html;
+        engineDropdown.title = engineData[engine].alt;
+    };
+
+    updateEngineUI(currentEngine);
+
+    engineDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        engineDropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', () => {
+        engineDropdown.classList.remove('active');
+    });
+
+    engineOptions.forEach(option => {
+        const val = option.getAttribute('data-value');
+        option.innerHTML = engineData[val].html;
+
+        option.addEventListener('click', (e) => {
+            const target = e.currentTarget;
+            currentEngine = target.getAttribute('data-value');
+            localStorage.setItem('searchEngine', currentEngine);
+            updateEngineUI(currentEngine);
+            searchInput.focus();
+        });
+    });
 
     const performSearch = (query) => {
         if (!query) query = searchInput.value.trim();
 
         if (query) {
-            window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            let url = '';
+
+            if (currentEngine === 'google') {
+                url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            } else if (currentEngine === 'duckduckgo') {
+                url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+            } else if (currentEngine === 'brave') {
+                url = `https://search.brave.com/search?q=${encodeURIComponent(query)}`;
+            }
+
+            window.open(url, '_blank');
         } else {
             searchInput.focus();
             const searchBar = document.querySelector('.search-bar');

@@ -34,13 +34,27 @@
 
         <div class="search-wrapper">
             <div class="search-bar">
-                <span class="material-icons search-icon">search</span>
+                <div class="engine-dropdown" id="engineDropdown" title="Google">
+                    <div id="engineCurrent" class="engine-icon"></div>
+                    <div class="engine-options" id="engineOptions">
+                        <div data-value="google" class="engine-option" title="Google"></div>
+                        <div data-value="duckduckgo" class="engine-option" title="DuckDuckGo"></div>
+                        <div data-value="brave" class="engine-option" title="Brave"></div>
+                    </div>
+                </div>
                 <input type="text" class="search-input" placeholder="Search the web..." id="searchInput" autocomplete="off" autofocus>
             </div>
 
             <div class="buttons">
                 <button class="btn primary-btn" id="searchBtn">Aether Search</button>
                 <button class="btn secondary-btn" id="luckyBtn">I'm Feeling Lucky</button>
+            </div>
+        </div>
+
+        <div class="news-widget" id="newsWidget">
+            <h3 class="news-header"><i class="fa-solid fa-newspaper"></i> Latest Space News</h3>
+            <div class="news-list" id="newsList">
+                <div class="news-loading">Loading transmissions from Earth...</div>
             </div>
         </div>
 
